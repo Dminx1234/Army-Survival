@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Army Survival - Tactical Defense</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="start-screen">
+  <h1>TACTICAL DEFENSE</h1>
+  <p>Place your troops. Upgrade individual towers. Survive.</p>
+  <button id="play-btn" onclick="startGame()">▶ PLAY</button>
+</div>
+
+<div id="game-container">
+  <div id="battlefield">
+    <!-- Indicators -->
+    <div id="placement-ghost"></div>
+    <div id="selected-ring"></div>
+
+    <!-- Core Base -->
+    <div id="health-cube"></div>
+    
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-stat"><span class="icon gold-icon">💰</span><span id="gold-val">120</span></div>
+      <div class="hud-stat"><span class="icon wave-icon">🌊</span>Wave <span id="wave-val">1</span></div>
+      <div class="hud-stat" id="hp-stat"><span class="icon hp-icon">❤️</span><span id="hp-val">20/20</span></div>
+    </div>
+    
+    <!-- Wave Controls -->
+    <div id="wave-controls">
+        <button id="btn-next-wave" onclick="event.stopPropagation(); forceNextWave()">Start Next Wave</button>
+        <label><input type="checkbox" id="auto-wave" onclick="event.stopPropagation()"> Auto-Start</label>
+    </div>
+
+    <div id="wave-announce"></div>
+    <div id="wave-bar-wrap"><div id="wave-bar"></div></div>
+    
+    <div id="game-over-overlay">
+      <h1>DEFEAT</h1>
+      <div class="go-stats">Survived to Wave <span id="final-wave">0</span></div>
+      <button class="restart-btn" onclick="startGame()">Play Again</button>
+    </div>
+  </div>
+
+  <div id="shop-panel">
+    <div id="shop-header"><h2>⚔️ Barracks</h2></div>
+    <div id="scroll-area"></div>
+    
+    <div id="selected-unit-panel">
+      <div class="su-header">
+        <span class="su-title" id="su-name">Knight Lv.1</span>
+        <span id="su-role" class="info-tag">Melee</span>
+      </div>
+      <div class="su-stats">
+        <span id="su-hp">❤️ 100/100</span>
+        <span id="su-atk">⚔️ 10</span>
+        <span id="su-aspd">⏱️ 1.0s</span>
+        <span id="su-range">🎯 80</span>
+        <span id="su-xp">⭐ 0/25</span>
+      </div>
+      <div class="su-btn-group">
+        <button class="action-btn btn-up" id="btn-upgrade" onclick="upgradeSelected()">Up (💰 50)</button>
+        <button class="action-btn btn-sell" id="btn-sell" onclick="sellSelected()">Sell</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
